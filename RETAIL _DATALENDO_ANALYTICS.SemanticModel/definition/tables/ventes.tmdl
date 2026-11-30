@@ -1,0 +1,82 @@
+table ventes
+	lineageTag: 2fc6551e-7100-4ffc-b2a3-02a5c20aebc3
+
+	column id_vente
+		dataType: int64
+		formatString: 0
+		lineageTag: 420cb19b-2f43-414a-bb90-4bba7e417b1a
+		summarizeBy: none
+		sourceColumn: id_vente
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_client
+		dataType: int64
+		formatString: 0
+		lineageTag: 9eefd558-b70d-4a7b-9608-fc844a3cdb6c
+		summarizeBy: none
+		sourceColumn: id_client
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_produit
+		dataType: int64
+		formatString: 0
+		lineageTag: 685aad77-56e8-4e86-8a83-e88ac1115a51
+		summarizeBy: none
+		sourceColumn: id_produit
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_vente
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2f2d3a59-b2e1-47e6-bd18-562645b81641
+		summarizeBy: none
+		sourceColumn: date_vente
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column quantité
+		dataType: int64
+		formatString: 0
+		lineageTag: 48866ea4-6061-4387-b75e-d4ee0d67bf4f
+		summarizeBy: sum
+		sourceColumn: quantité
+
+		annotation SummarizationSetBy = Automatic
+
+	column montant_total
+		dataType: int64
+		lineageTag: 5f7d6327-7047-44e9-a9e1-a258117278e1
+		summarizeBy: sum
+		sourceColumn: montant_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column channel
+		dataType: string
+		lineageTag: c27a4b0a-b7d0-45f3-a95c-5616e6797e62
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ventes = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("S:\CERTI\POWER BI\RETAIL _DATALENDO_ANALYTICS_POWERBI\Data\ventes.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"En-têtes promus" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"id_vente", Int64.Type}, {"id_client", Int64.Type}, {"id_produit", Int64.Type}, {"date_vente", type date}, {"quantité", Int64.Type}, {"montant_total", Int64.Type}, {"channel", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

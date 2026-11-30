@@ -1,0 +1,51 @@
+table paiements
+	lineageTag: 59394afc-eecb-4f00-bbd8-f1ce020a0a7b
+
+	column id_paiement
+		dataType: int64
+		formatString: 0
+		lineageTag: ca5104bd-5b85-4874-b17f-85625d70619a
+		summarizeBy: sum
+		sourceColumn: id_paiement
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_vente
+		dataType: int64
+		formatString: 0
+		lineageTag: c5c8e7cc-a135-41fa-a06b-58fae4a7c082
+		summarizeBy: none
+		sourceColumn: id_vente
+
+		annotation SummarizationSetBy = Automatic
+
+	column méthode
+		dataType: string
+		lineageTag: c400f357-baa3-4227-8544-24e762431a36
+		summarizeBy: none
+		sourceColumn: méthode
+
+		annotation SummarizationSetBy = Automatic
+
+	column statut
+		dataType: string
+		lineageTag: cae45ad6-42ab-4aa0-bdb3-6247dfe0f9e6
+		summarizeBy: none
+		sourceColumn: statut
+
+		annotation SummarizationSetBy = Automatic
+
+	partition paiements = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("S:\CERTI\POWER BI\RETAIL _DATALENDO_ANALYTICS_POWERBI\Data\paiements.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"En-têtes promus" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"id_paiement", Int64.Type}, {"id_vente", Int64.Type}, {"méthode", type text}, {"statut", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

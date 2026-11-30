@@ -1,0 +1,230 @@
+table _Mesures
+	lineageTag: 24acd64b-cdeb-41a7-a75c-578aa311874d
+
+	measure 'CA Total' = SUM(ventes[montant_total])
+		formatString: #,0
+		lineageTag: 930e1c6a-c9cf-4ea7-844f-6517b2afa50c
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Nombre de Ventes' = DISTINCTCOUNT(ventes[id_vente])
+		formatString: 0
+		lineageTag: d037dc2a-1ea1-40f3-adc8-8c35ae18c1ed
+
+	measure 'Nombre de Clients' = DISTINCTCOUNT(ventes[id_client])
+		formatString: 0
+		lineageTag: 677a30ad-4a20-41a6-b49a-3ab7d75d2544
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Quantité Total' = SUM(ventes[quantité])
+		formatString: 0
+		lineageTag: ed07393a-56bf-4cd3-8fc9-246c3d08d18f
+
+	measure 'Nombre de Produits' = DISTINCTCOUNT(ventes[id_produit])
+		formatString: 0
+		lineageTag: 37dd39dc-ee41-48f7-9e0d-9fae7a5ed4b3
+
+	measure 'Panier Moyen' = DIVIDE([CA Total], [Nombre de Ventes])
+		lineageTag: a20093c7-4ac5-433f-8fdb-0d8657914f77
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Quantité Moyenne par Vente' = DIVIDE([Quantité Total], [Nombre de Ventes])
+		lineageTag: 2f5d6b3b-2270-47ed-8d41-72f4d5f3015d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CA Moyen par Client' = DIVIDE([CA Total], [Nombre de Clients])
+		lineageTag: acfc89bc-b8d4-4871-a28c-df093647d7a2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Prix Moyen de Vente' = DIVIDE([CA Total], [Quantité Total])
+		lineageTag: 7756cb91-d5ae-405f-86ef-dea860a7605e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Marge Total' = SUMX(ventes, ventes[quantité] * RELATED(produits[marge]))
+		lineageTag: 153a903b-a60d-4fac-b7f0-7ed00f44a41f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CA des Ventes Online' = CALCULATE([CA Total], ventes[channel] ="Online")
+		formatString: 0
+		lineageTag: 365c359c-41ad-4374-88a4-55aa5bf042b1
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'CA des Ventes Retail' = CALCULATE([CA Total], ventes[channel] ="Retail")
+		formatString: 0
+		lineageTag: e45c0211-5b83-4410-b59f-628abed72c49
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'CA des Ventes Marketplace' = CALCULATE([CA Total], ventes[channel] ="Marketplace")
+		formatString: 0
+		lineageTag: 12e3ca9f-ad11-466d-8aae-4f12c3f02c48
+
+	measure 'CA des Clients en Belgique' = CALCULATE([CA Total], clients[pays] = "Belgique")
+		formatString: 0
+		lineageTag: 027c3fd5-83a4-4cf5-b28f-5a05019f9137
+
+	measure 'CA des Clients au Cameroun' = CALCULATE([CA Total], clients[pays] = "Cameroun")
+		formatString: 0
+		lineageTag: 6ca55d05-4de8-4b94-8d8a-279838ccd3a5
+
+	measure 'CA des Clients au Canada' = CALCULATE([CA Total], clients[pays] = "Canada")
+		formatString: 0
+		lineageTag: 363a3521-c654-42dc-9e1e-5d4d4353a45d
+
+	measure 'CA des Clients en Côte d’Ivoire' = CALCULATE([CA Total], clients[pays] = "Côte d’Ivoire")
+		formatString: 0
+		lineageTag: 2b6cf4a5-e2c1-4e27-a4f1-09e79c698e43
+
+	measure 'CA des Clients en France' = CALCULATE([CA Total], clients[pays] = "France")
+		formatString: 0
+		lineageTag: b76447b5-4d5b-49d9-9a1f-93e694a2bf12
+
+	measure 'CA des Clients au Gabon' = CALCULATE([CA Total], clients[pays] = "Gabon")
+		formatString: 0
+		lineageTag: d6566f51-3642-49b9-8384-bd0063146d79
+
+	measure 'CA des Clients en RD Congo' = CALCULATE([CA Total], clients[pays] = "RD Congo")
+		formatString: 0
+		lineageTag: 0582a0a2-f77e-41e3-9891-b8a1fe862ffe
+
+	measure 'CA des Clients au Sénégal' = CALCULATE([CA Total], clients[pays] = "Sénégal")
+		formatString: 0
+		lineageTag: 6addea02-73e7-406d-8b00-88bf43204c04
+
+	measure 'CA des Clients en Afrique' = ```
+			
+			CALCULATE(
+			    [CA Total], 
+			        clients[pays] IN 
+			        {"RD Congo", "Sénégal", "Côte d’Ivoire", "Gabon", "Cameroun"}     
+			)
+			```
+		formatString: 0
+		lineageTag: 3c164c69-1574-4263-996d-7d941bb6aa3a
+
+	measure 'CA des paiements réussis' = CALCULATE([CA Total], paiements[statut] = "Success")
+		formatString: 0
+		lineageTag: 3fcd2340-340a-42e0-bde6-5ac47725d2d5
+
+	measure 'Nombre de Paiements échoués' = CALCULATE(DISTINCTCOUNT(paiements[id_paiement]), paiements[statut] = "Failed")
+		formatString: 0
+		lineageTag: 1fdff715-d629-416d-9612-b65cd1a616ca
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Nombre de Paiements réussis' = CALCULATE(DISTINCTCOUNT(paiements[id_paiement]), paiements[statut] = "Success")
+		formatString: 0
+		lineageTag: 372eed75-0b39-4bba-830f-a9a16d19b213
+
+	measure 'Total des Paiements' = DISTINCTCOUNT(paiements[id_paiement])
+		formatString: 0
+		lineageTag: 63139241-932c-48b1-ba16-df5018be3539
+
+	measure 'CA Mobile Money' = VAR VentesMobileMoney = CALCULATETABLE( VALUES( paiements[id_vente]), paiements[méthode] = "Mobile Money", paiements[statut] = "Success") RETURN CALCULATE([CA Total], TREATAS(VentesMobileMoney, ventes[id_vente]))
+		formatString: 0
+		lineageTag: a753cce4-53c0-4008-8b99-87f20359a4ea
+
+	measure 'Produit le plus rentables' = ```
+			var TopProduit = TOPN(1, ALL(produits[nom_produit]), [Marge Total], DESC ) RETURN CONCATENATEX(TopProduit, produits[nom_produit], ", ") 
+			```
+		lineageTag: 0830eb77-7341-479e-9421-1d8767dd46fc
+
+	measure 'CA Laptop_68' = CALCULATE([CA Total], produits[nom_produit] = "Laptop_68")
+		formatString: 0
+		lineageTag: c42732b6-d158-4cc2-9d6a-5123fe91f6cc
+
+	measure 'CA Laptop_76' = CALCULATE([CA Total], produits[nom_produit] = "Laptop_76")
+		formatString: 0
+		lineageTag: 48ab5104-afc7-496f-bf0d-471b66d2c8f4
+
+	measure 'CA Laptop_74' = CALCULATE([CA Total], produits[nom_produit] = "Laptop_74")
+		formatString: 0
+		lineageTag: c04c4b0e-fc5b-4c66-a74f-5f8545200ce7
+
+	measure 'Quantité Laptop_68' = CALCULATE([Quantité Total], produits[nom_produit] = "Laptop_68")
+		formatString: 0
+		lineageTag: 6d0b9a8e-5f25-44b6-b2b1-81f61eb0de06
+
+	measure 'CA Laptop_59' = CALCULATE([CA Total], produits[nom_produit] = "Laptop_59")
+		formatString: 0
+		lineageTag: 83c69e55-346a-4f57-8dd8-c51c159015b3
+
+	measure 'Rang Produit par CA' = RANKX(ALLSELECTED(produits[nom_produit]), [CA Total], , DESC,Dense)
+		formatString: 0
+		lineageTag: 6bf79b2f-ea6a-4dab-8d13-2c7477af5b19
+
+	measure 'Marge Laptop_68' = CALCULATE([Marge Total], produits[nom_produit] = "Laptop_68")
+		formatString: #,0.###############\ "CFA";-#,0.###############\ "CFA";#,0.###############\ "CFA"
+		lineageTag: e0f39f41-e185-4980-b214-be006ccfa314
+
+		annotation PBI_FormatHint = {"currencyCulture":"fr-CI"}
+
+	measure 'Marge Laptop_59' = CALCULATE([Marge Total], produits[nom_produit] = "Laptop_59")
+		formatString: #,0.###############\ "CFA";-#,0.###############\ "CFA";#,0.###############\ "CFA"
+		lineageTag: 2c658ab8-6386-4e14-b814-9cc6a3d7dd16
+
+		annotation PBI_FormatHint = {"currencyCulture":"fr-CI"}
+
+	measure 'Rang Client par CA' = RANKX(ALLSELECTED(clients[nom]), [CA Total], , DESC,Dense)
+		formatString: 0
+		lineageTag: b9f0245a-464b-47e7-9f27-59f07f90b12f
+
+	measure Réussis = DIVIDE([Nombre de Paiements réussis], [Total des Paiements])
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: 5d668e45-e5fd-4399-893b-b1981843520b
+
+	measure 'Nombre de Paiements en attente' = CALCULATE(DISTINCTCOUNT(paiements[id_paiement]), paiements[statut] = "Pending")
+		formatString: 0
+		lineageTag: 14f115eb-11d1-40ed-97b2-30a9a8961f95
+
+	measure Echoués = DIVIDE([Nombre de Paiements échoués], [Total des Paiements])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: d39f600e-54fd-4b9c-8614-1b401984c531
+
+	measure 'En attente' = DIVIDE([Nombre de Paiements en attente], [Total des Paiements])
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: c3c75359-b79e-468c-b7be-2b2338b6eeb5
+
+	measure 'Taux de reussite des paiements' = DIVIDE([Nombre de Paiements réussis], [Total des Paiements])
+		formatString: 0\ %;-0\ %;0\ %
+		lineageTag: 2771a835-f159-499c-8c7b-91bfe92ee9c6
+
+	measure 'CA MM' = CALCULATE([CA Total], paiements[méthode] = "Mobile money" )
+		formatString: 0
+		lineageTag: 7219bacb-de5d-45d7-b10d-ce89010a8b49
+
+	measure 'CA PayPal' = VAR VentesPayPal = CALCULATETABLE( VALUES( paiements[id_vente]), paiements[méthode] = "PayPal", paiements[statut] = "Success") RETURN CALCULATE([CA Total], TREATAS(VentesPayPal, ventes[id_vente]))
+		formatString: 0
+		lineageTag: be88bc48-cca5-447d-8d00-4992a5f8dbff
+
+	measure 'CA Carte' = VAR VentesCarte = CALCULATETABLE( VALUES( paiements[id_vente]), paiements[méthode] = "Carte", paiements[statut] = "Success") RETURN CALCULATE([CA Total], TREATAS(VentesCarte, ventes[id_vente]))
+		formatString: 0
+		lineageTag: 78bca62d-533a-44f5-a84e-daf37325876e
+
+	column Mesure
+		lineageTag: ea1936da-d276-4d5f-b816-744545e019fb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mesure]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Mesures = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Mesure", STRING,
+				    {
+				        {"KPI"}
+				    }
+				)
+
+	annotation PBI_Id = 90c63e9c265a4bd9a3ecd70c32cb226d
+

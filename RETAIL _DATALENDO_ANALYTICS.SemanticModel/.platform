@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "RETAIL _DATALENDO_ANALYTICS"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "16d9174a-bffa-40f2-a42a-11ad9bc9e148"
+  }
+}

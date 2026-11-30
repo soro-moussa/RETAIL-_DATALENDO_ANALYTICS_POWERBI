@@ -1,0 +1,99 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 7.3333334922790527
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 124
+          },
+          "nodeIndex": "clients",
+          "nodeLineageTag": "e85eb7e7-058e-421c-9d80-5744f6a5b7dd",
+          "size": {
+            "height": 227,
+            "width": 161
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 271,
+            "y": 0
+          },
+          "nodeIndex": "paiements",
+          "nodeLineageTag": "59394afc-eecb-4f00-bbd8-f1ce020a0a7b",
+          "size": {
+            "height": 181,
+            "width": 199
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 565,
+            "y": 30
+          },
+          "nodeIndex": "produits",
+          "nodeLineageTag": "49665035-d8ef-4932-b6c2-c81cacc29622",
+          "size": {
+            "height": 241,
+            "width": 203
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 270,
+            "y": 260
+          },
+          "nodeIndex": "ventes",
+          "nodeLineageTag": "2fc6551e-7100-4ffc-b2a3-02a5c20aebc3",
+          "size": {
+            "height": 262,
+            "width": 187
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 818,
+            "y": 152.5
+          },
+          "nodeIndex": "_Mesures",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 270.33331298828125,
+            "y": 592.5
+          },
+          "nodeIndex": "Calendrier",
+          "nodeLineageTag": "053cb890-54ec-4b9a-a07a-0a258d9ff99b",
+          "size": {
+            "height": 200,
+            "width": 183
+          },
+          "zIndex": 6
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}

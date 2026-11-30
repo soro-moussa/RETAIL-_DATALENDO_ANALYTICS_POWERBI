@@ -1,0 +1,74 @@
+table clients
+	lineageTag: e85eb7e7-058e-421c-9d80-5744f6a5b7dd
+
+	column id_client
+		dataType: int64
+		formatString: 0
+		lineageTag: ebebc701-cefe-47af-b064-6b49de12beaf
+		summarizeBy: none
+		sourceColumn: id_client
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom
+		dataType: string
+		lineageTag: d8d77049-d095-4742-b897-f1631e9b5fc3
+		summarizeBy: none
+		sourceColumn: nom
+
+		annotation SummarizationSetBy = Automatic
+
+	column pays
+		dataType: string
+		lineageTag: 3259c40c-4ae0-43c1-982a-c272c2d6d901
+		summarizeBy: none
+		sourceColumn: pays
+
+		annotation SummarizationSetBy = Automatic
+
+	column ville
+		dataType: string
+		lineageTag: 033e34d7-3ae4-4bc6-afc0-958852b4ebee
+		summarizeBy: none
+		sourceColumn: ville
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_inscription
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 98249485-ae7b-4fc0-9e5f-b8bc92646361
+		summarizeBy: none
+		sourceColumn: date_inscription
+
+		variation Variation
+			isDefault
+			relationship: 4db5f497-5ff8-4019-b85b-c8d4acbc87a3
+			defaultHierarchy: LocalDateTable_d0a2938e-df45-4d35-b869-60b260f796c6.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column canal_acquisition
+		dataType: string
+		lineageTag: 9c13535d-6b59-4bab-b6c7-ea59aa4d98de
+		summarizeBy: none
+		sourceColumn: canal_acquisition
+
+		annotation SummarizationSetBy = Automatic
+
+	partition clients = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("S:\CERTI\POWER BI\RETAIL _DATALENDO_ANALYTICS_POWERBI\Data\clients.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"En-têtes promus" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"id_client", Int64.Type}, {"nom", type text}, {"pays", type text}, {"ville", type text}, {"date_inscription", type date}, {"canal_acquisition", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

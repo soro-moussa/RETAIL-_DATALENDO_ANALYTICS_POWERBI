@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "RETAIL _DATALENDO_ANALYTICS"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a8863365-bf3e-424c-b184-1ed740142858"
+  }
+}

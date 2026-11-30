@@ -1,0 +1,28 @@
+relationship 4db5f497-5ff8-4019-b85b-c8d4acbc87a3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: clients.date_inscription
+	toColumn: LocalDateTable_d0a2938e-df45-4d35-b869-60b260f796c6.Date
+
+relationship AutoDetected_be3f9122-ca7c-4efa-99a2-ec14c3a93da7
+	fromColumn: ventes.id_client
+	toColumn: clients.id_client
+
+relationship AutoDetected_624a88cd-3f83-4e5e-803a-c3d8185b91b6
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: ventes.id_vente
+	toColumn: paiements.id_vente
+
+relationship AutoDetected_f309414f-6461-48af-863d-b019de5d5cce
+	fromColumn: ventes.id_produit
+	toColumn: produits.id_produit
+
+relationship b2b17930-0554-43af-9643-1997dff27067
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendrier.Date
+	toColumn: LocalDateTable_7c43c472-24fe-46cf-8aaa-d6c69c32a526.Date
+
+relationship 3e25a4d2-b431-631d-e9da-1b45e44f19a1
+	fromColumn: ventes.date_vente
+	toColumn: Calendrier.Date
+

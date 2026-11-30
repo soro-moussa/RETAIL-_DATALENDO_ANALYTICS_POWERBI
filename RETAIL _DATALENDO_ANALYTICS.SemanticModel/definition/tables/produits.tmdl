@@ -1,0 +1,69 @@
+table produits
+	lineageTag: 49665035-d8ef-4932-b6c2-c81cacc29622
+
+	column id_produit
+		dataType: string
+		lineageTag: 3824a445-f03f-494f-bac5-00604687a5a9
+		summarizeBy: none
+		sourceColumn: id_produit
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom_produit
+		dataType: string
+		lineageTag: f99e6077-c10c-462e-8984-bdf836583304
+		summarizeBy: none
+		sourceColumn: nom_produit
+
+		annotation SummarizationSetBy = Automatic
+
+	column categorie
+		dataType: string
+		lineageTag: ccc93dab-feec-4abc-8bae-19f4f2fe6cb8
+		summarizeBy: none
+		sourceColumn: categorie
+
+		annotation SummarizationSetBy = Automatic
+
+	column prix
+		dataType: string
+		lineageTag: 1424a922-f1ab-4696-b950-38e57e05eb19
+		summarizeBy: none
+		sourceColumn: prix
+
+		annotation SummarizationSetBy = Automatic
+
+	column marge
+		dataType: decimal
+		formatString: #,0.###############\ "CFA";-#,0.###############\ "CFA";#,0.###############\ "CFA"
+		lineageTag: fab4f5d9-501b-4d8f-87fc-cfee53dd82f8
+		summarizeBy: none
+		sourceColumn: marge
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"fr-CI"}
+
+	column stock_initial
+		dataType: string
+		lineageTag: 921aa76e-e599-4886-aa96-542000ba0a1f
+		summarizeBy: none
+		sourceColumn: stock_initial
+
+		annotation SummarizationSetBy = Automatic
+
+	partition produits = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("S:\CERTI\POWER BI\RETAIL _DATALENDO_ANALYTICS_POWERBI\Data\produits.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"En-têtes promus" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Valeur remplacée" = Table.ReplaceValue(#"En-têtes promus",".",",",Replacer.ReplaceText,{"marge"}),
+				    #"Type de marge modifié" = Table.TransformColumnTypes(#"Valeur remplacée",{{"marge", Currency.Type}})
+				in
+				    #"Type de marge modifié"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

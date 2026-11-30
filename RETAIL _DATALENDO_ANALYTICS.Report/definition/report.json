@@ -1,0 +1,144 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY26SU07",
+      "reportVersionAtImport": {
+        "visual": "2.11.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Custom827623438620153.json",
+      "reportVersionAtImport": {
+        "visual": "2.11.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY26SU07",
+          "path": "BaseThemes/CY26SU07.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "CA_Total8244316539952974.svg",
+          "path": "CA_Total8244316539952974.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Clients4392572106123751.svg",
+          "path": "Clients4392572106123751.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Clients8747249426403689.svg",
+          "path": "Clients8747249426403689.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Custom827623438620153.json",
+          "path": "Custom827623438620153.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "Dashboard9371442286002338.svg",
+          "path": "Dashboard9371442286002338.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Diapositive123208499617880074.JPG",
+          "path": "Diapositive123208499617880074.JPG",
+          "type": "Image"
+        },
+        {
+          "name": "Diapositive29872903356237154.JPG",
+          "path": "Diapositive29872903356237154.JPG",
+          "type": "Image"
+        },
+        {
+          "name": "Diapositive38465604650490629.JPG",
+          "path": "Diapositive38465604650490629.JPG",
+          "type": "Image"
+        },
+        {
+          "name": "Paiement_Succes676678469558949.svg",
+          "path": "Paiement_Succes676678469558949.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Paiement23636105111078132.svg",
+          "path": "Paiement23636105111078132.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Panier_Moyen9764888775542421.svg",
+          "path": "Panier_Moyen9764888775542421.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Screenshot_2026-10-03-19-04-413783449515634144.jpg",
+          "path": "Screenshot_2026-10-03-19-04-413783449515634144.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "Ventes3707466361327356.svg",
+          "path": "Ventes3707466361327356.svg",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  },
+  "linguisticSchemaSyncVersion": 2
+}

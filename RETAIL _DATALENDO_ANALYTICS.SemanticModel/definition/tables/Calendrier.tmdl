@@ -1,0 +1,70 @@
+table Calendrier
+	lineageTag: 053cb890-54ec-4b9a-a07a-0a258d9ff99b
+
+	column Date
+		formatString: General Date
+		lineageTag: 4ac74d1e-8d5a-415b-aa83-646103fbf94f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: b2b17930-0554-43af-9643-1997dff27067
+			defaultHierarchy: LocalDateTable_7c43c472-24fe-46cf-8aaa-d6c69c32a526.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Année
+		formatString: 0
+		lineageTag: 71f35aeb-9935-4b6e-b96c-5b3edf44436c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Année]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mois
+		lineageTag: 3a5d105b-c989-443a-97fd-a4c54ef47eda
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mois]
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumMois
+		formatString: 0
+		lineageTag: 68e5c70b-9f92-4d8e-99b1-cfc064798636
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [NumMois]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		lineageTag: 35ce54e4-ff3d-40ca-8e2c-27b4663e06b2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendrier = calculated
+		mode: import
+		source = ```
+				
+				ADDCOLUMNS(
+				    CALENDAR(
+				        MIN(ventes[date_vente]),
+				        MAX(ventes[date_vente])
+				    ),
+				    "Année", YEAR([Date]),
+				    "Mois", FORMAT([Date], "MMMM"),
+				    "NumMois", MONTH([Date]),
+				    "Trimestre", "T" & FORMAT([Date], "Q")
+				)
+				
+				```
+
+	annotation PBI_Id = ee78a0c226934f34aea0fd5a6a5d40be
+
